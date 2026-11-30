@@ -1,6 +1,7 @@
 # 2a_Stop_and_Wait_Protocol
 ## AIM 
 To write a python program to perform stop and wait protocol
+
 ## ALGORITHM
 1. Start the program.
 2. Get the frame size from the user
@@ -8,7 +9,55 @@ To write a python program to perform stop and wait protocol
 4. To send frames to server from the client side.
 5. If your frames reach the server it will send ACK signal to client
 6. Stop the Program
+   
 ## PROGRAM
+
+# server.py
+```
+import socket
+
+s = socket.socket()
+s.bind(('localhost', 8001))
+s.listen(5)
+print("Server listening on localhost:8001...")
+
+c, addr = s.accept()
+print("Connected by:", addr)
+
+while True:
+    data = c.recv(1024).decode()
+    if not data:
+        break
+    print("Received:", data)
+    c.send("Acknowledgement Received from the server".encode())
+
+c.close()
+s.close()
+```
+
+# client.py
+```
+import socket
+
+s = socket.socket()
+s.connect(('localhost', 8001))
+
+while True:
+    msg = input("Enter a data (or 'quit' to exit): ")
+    if msg.lower() == 'quit':
+        break
+    s.send(msg.encode())
+    ack = s.recv(1024).decode()
+    if ack:
+        print(ack)
+    else:
+        break
+
+s.close()
+```
+
 ## OUTPUT
+<img width="1630" height="982" alt="image" src="https://github.com/user-attachments/assets/5f47d474-9057-4ff1-8858-0f83f5755996" />
+
 ## RESULT
 Thus, python program to perform stop and wait protocol was successfully executed.
