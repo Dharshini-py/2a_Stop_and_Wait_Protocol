@@ -13,7 +13,7 @@ To write a python program to perform stop and wait protocol
 ## PROGRAM
 
 # server.py
-```
+```py
 import socket
 
 s = socket.socket()
@@ -36,7 +36,7 @@ s.close()
 ```
 
 # client.py
-```
+```py
 import socket
 
 s = socket.socket()
